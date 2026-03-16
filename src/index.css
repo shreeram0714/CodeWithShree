@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-dark font-sans text-white antialiased;
+    background-image:
+      radial-gradient(circle at top right, rgba(0, 180, 216, 0.12), transparent 24%),
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(180deg, #060912 0%, #090d16 40%, #0a0a0f 100%);
+    background-size: auto, 72px 72px, 72px 72px, auto;
+    background-attachment: fixed;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  button {
+    @apply outline-none;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply text-sm font-semibold text-slate-300 transition hover:text-white;
+  }
+
+  .nav-link.active {
+    @apply text-brand;
+  }
+
+  .mobile-nav-link {
+    @apply block rounded-2xl border border-white/5 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-brand/40 hover:bg-white/10;
+  }
+
+  .mobile-nav-link.active {
+    @apply border-brand/40 bg-brand/10 text-brand;
+  }
+}
